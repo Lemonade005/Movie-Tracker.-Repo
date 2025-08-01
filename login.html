@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Tracker | Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    :root {
+        --primary: #e50914;
+        --dark: #141414;
+        --light: #f5f5f5;
+        --gray: #808080;
+        --overlay: rgba(0, 0, 0, 0.75);
+    }
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+    body {
+        background: url('https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+        background-size: cover;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        color: var(--light);
+    }
+    body::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--overlay);
+        z-index: 1;
+    }
+        .login-container {
+            position: relative;
+            z-index: 2;
+            background: rgba(20, 20, 20, 0.85);
+            padding: 3rem;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .logo h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        .logo i {
+            font-size: 2.5rem;
+        }
+        .login-form h2 {
+            margin-bottom: 1.75rem;
+            font-size: 1.75rem;
+            font-weight: 500;
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: none;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        .form-group input::placeholder {
+            color: var(--gray);
+        }
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 2.6rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.2s ease;
+        }
+        .password-toggle:hover {
+            color: var(--light);
+        }
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1.25rem 0;
+            font-size: 0.9rem;
+        }
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .remember-me input {
+            accent-color: var(--primary);
+        }
+        .forgot-password a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .forgot-password a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 0.85rem;
+            background: var(--primary);
+            color: var(--light);
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+        .login-btn:hover {
+            background: #f40612;
+        }
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 0 0.75rem;
+        }
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .social-btn:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+        .register-link {
+            text-align: center;
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        .register-link a {
+            color: var(--light);
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 0.5rem;
+            transition: color 0.2s ease;
+        }
+        .register-link a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        .error-message {
+            color: #ff6b6b;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        @media (max-width: 600px) {
+            .login-container {
+                padding: 2rem 1.5rem;
+                margin: 0 1rem;
+            }
+            .logo h1 {
+                font-size: 2rem;
+            }
+            .login-form h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <h1><i class="fas fa-film"></i> Movie Tracker</h1>
+        </div>
+        <form id="loginForm" class="login-form">
+            <h2>Sign In</h2>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                <div class="error-message" id="emailError">Please enter a valid email address</div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+                <div class="error-message" id="passwordError">Password must be at least 6 characters</div>
+            </div>
+            <div class="options">
+                <div class="remember-me">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Remember me</label>
+                </div>
+                <div class="forgot-password">
+                    <a href="login.html">Forgot password?</a>
+                </div>
+            </div>
+            <a href="Homepage.html" class="login-btn">Sign In</a>
+            <div class="divider">or</div>
+            <div class="social-login">
+                <button type="button" class="social-btn">
+                    <i class="fab fa-google"></i>
+                </button>
+                <button type="button" class="social-btn">
+                    <i class="fab fa-facebook-f"></i>
+                </button>
+                <button type="button" class="social-btn">
+                    <i class="fab fa-apple"></i>
+                </button>
+            </div>
+            <div class="register-link">
+                New to Movie Tracker? <a href="login.html">Sign up now</a>
+            </div>
+        </form>
+    </div>
+    <script>
+        // Toggle password visibility
+        const togglePassword = document.getElementById('togglePassword');
+        const password = document.getElementById('password');
+        togglePassword.addEventListener('click', function() {
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        // Form validation
+        const loginForm = document.getElementById('loginForm');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            emailError.style.display = 'none';
+            passwordError.style.display = 'none';
+
+            const email = document.getElementById('email').value.trim();
+            const passwordVal = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+
+            let isValid = true;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                emailError.style.display = 'block';
+                isValid = false;
+            }
+            if (passwordVal.length < 6) {
+                passwordError.style.display = 'block';
+                isValid = false;
+            }
+            if (isValid) {
+                // Simulate login
+                localStorage.setItem('isAuthenticated', 'true');
+                localStorage.setItem('userEmail', email);
+
+                const submitBtn = loginForm.querySelector('.login-btn');
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+                submitBtn.disabled = true;
+
+                setTimeout(() => {
+                    // Stay on login.html or redirect to another page if you have one
+                    submitBtn.innerHTML = 'Sign In';
+                    submitBtn.disabled = false;
+                    alert('Login successful!');
+                }, 1500);
+            }
+        });
+
+        // Prevent redirect to dashboard.html
+        // Optionally, redirect to login.html if not authenticated
+        // If you want to redirect to another page after login, change 'login.html' below
+        if (localStorage.getItem('isAuthenticated') === 'true') {
+            // window.location.href = 'login.html'; // Uncomment if you want to reload login.html
+            // Or show a message, or redirect to another page you have
+        }
+    </script>
+</body>
+</html>
+        });
+    </script>    
+</body>
+</html>         
